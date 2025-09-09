@@ -1,5 +1,5 @@
 import React from 'react'
-import { Route,Routes } from 'react-router-dom'
+import { BrowserRouter,Route,Routes } from 'react-router-dom'
 import Navbar from './Components/Navbar'
 import Home from './Pages/Home'
 import Footer from './Components/Footer'
@@ -11,6 +11,7 @@ import ScrollToTop from './Components/ScrollToTop'
 const App = () => {
   return (
   <div className=''>
+    <BrowserRouter>
     <ScrollToTop/>
     <Navbar/>
     <Routes>
@@ -19,8 +20,8 @@ const App = () => {
       <Route path='/blog' element={<Blog/>}/>
       <Route path='/blog/:id' element={<BlogDetail/>}/>
       <Route path='/contact' element={<Contact/>}/>
-      
     </Routes>
+    </BrowserRouter>
     <Footer/>
   </div>
   )
