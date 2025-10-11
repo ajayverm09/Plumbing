@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+// Blog.js
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import BlogCard from '../Components/BlogCard';
@@ -13,7 +14,11 @@ const Blog = () => {
   const currentBlogs = blogData.slice(indexOfFirstBlog, indexOfLastBlog);
   const totalPages = Math.ceil(blogData.length / blogsPerPage);
 
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
+  const paginate = (pageNumber) => {
+    setCurrentPage(pageNumber);
+    // Scroll to top when changing pages
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Animation variants
   const containerVariants = {
@@ -34,11 +39,16 @@ const Blog = () => {
     visible: { opacity: 1, y: 0 },
   };
 
+  // Reset animations when page changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentPage]);
+
   return (
     <div className="overflow-x-hidden">
       {/* Header Section */}
       <section
-        className="relative bg-cover bg-center h-[80vh] md:h-[90vh] flex items-center justify-center px-4"
+        className="relative bg-cover bg-center h-[60vh] md:h-[80vh] flex items-center justify-center px-4"
         style={{
           backgroundImage:
             "url('https://prohauz.bold-themes.com/plumbing/wp-content/uploads/sites/8/2018/09/featured_image.jpg')",
@@ -47,7 +57,7 @@ const Blog = () => {
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative z-10 text-center text-white max-w-5xl mx-auto">
           <motion.div
-            className="text-lg font-bold uppercase tracking-widest mb-2"
+            className="text-base md:text-lg font-bold uppercase tracking-widest mb-2"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
@@ -55,7 +65,7 @@ const Blog = () => {
             Home
           </motion.div>
           <motion.h1
-            className="text-5xl md:text-6xl font-bold"
+            className="text-3xl md:text-5xl lg:text-6xl font-bold"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
@@ -72,79 +82,81 @@ const Blog = () => {
       </section>
 
       {/* Blog Content */}
-      <section className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
-        {/* Blog List */}
-        <motion.div
-          className="lg:col-span-3 grid md:grid-cols-2 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          {currentBlogs.length > 0 ? (
-            currentBlogs.map((item) => (
-              <motion.div key={item.id} variants={itemVariants}>
-                <BlogCard {...item} />
-              </motion.div>
-            ))
-          ) : (
-            <p className="col-span-full text-gray-500">No blogs found.</p>
-          )}
-        </motion.div>
+      <section className="max-w-7xl mx-auto px-4 py-8 md:py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 md:gap-8">
+          {/* Blog List */}
+          <motion.div
+            key={currentPage} // Key to reset animation when page changes
+            className="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {currentBlogs.length > 0 ? (
+              currentBlogs.map((item) => (
+                <motion.div key={item.id} variants={itemVariants}>
+                  <BlogCard {...item} />
+                </motion.div>
+              ))
+            ) : (
+              <p className="col-span-full text-gray-500 text-center py-8">No blogs found.</p>
+            )}
+          </motion.div>
 
-        {/* Sidebar */}
-        <motion.aside
-          className="lg:col-span-1"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <h2 className="text-xl font-bold mb-4 border-b pb-2">Latest Blogs</h2>
-          <ul className="space-y-4">
-            {blogData.slice(-3).reverse().map((blog) => (
-              <motion.li
-                key={blog.id}
-                className="border-b pb-2"
-                variants={itemVariants}
-              >
-                <Link
-                  to={`/blog/${blog.id}`}
-                  className="text-[#F5AA21] hover:underline font-semibold"
+          {/* Sidebar */}
+          <motion.aside
+            key={`sidebar-${currentPage}`} // Key to reset animation when page changes
+            className="lg:col-span-1 mt-8 lg:mt-0"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <h2 className="text-xl font-bold mb-4 border-b pb-2">Latest Blogs</h2>
+            <ul className="space-y-4">
+              {blogData.slice(-3).reverse().map((blog) => (
+                <motion.li
+                  key={blog.id}
+                  className="border-b pb-2"
+                  variants={itemVariants}
                 >
-                  {blog.title}
-                </Link>
-                <p className="text-sm text-gray-500">{blog.date}</p>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.aside>
+                  <Link
+                    to={`/blog/${blog.id}`}
+                    className="text-[#F5AA21] hover:underline font-semibold text-sm md:text-base"
+                  >
+                    {blog.title}
+                  </Link>
+                  <p className="text-xs md:text-sm text-gray-500">{blog.date}</p>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.aside>
+        </div>
       </section>
 
       {/* Pagination */}
-      <motion.div
-        className="flex justify-center mt-10 space-x-2 px-4"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.5 }}
-      >
-        {[...Array(totalPages)].map((_, i) => (
-          <motion.button
-            key={i + 1}
-            onClick={() => paginate(i + 1)}
-            className={`px-4 py-2 border rounded transition-colors duration-300 ${
-              currentPage === i + 1
-                ? 'bg-black text-white border-[#F5AA21]'
-                : 'bg-white text-[#F5AA21] border-black'
-            }`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            {i + 1}
-          </motion.button>
-        ))}
-      </motion.div>
+      {totalPages > 1 && (
+        <motion.div
+          className="flex justify-center mt-8 md:mt-10 space-x-1 md:space-x-2 px-4"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          {[...Array(totalPages)].map((_, i) => (
+            <motion.button
+              key={i + 1}
+              onClick={() => paginate(i + 1)}
+              className={`px-3 py-1 md:px-4 md:py-2 border rounded text-sm md:text-base transition-colors duration-300 ${
+                currentPage === i + 1
+                  ? 'bg-black text-white border-[#F5AA21]'
+                  : 'bg-white text-[#F5AA21] border-black'
+              }`}
+              whileTap={{ scale: 0.95 }}
+            >
+              {i + 1}
+            </motion.button>
+          ))}
+        </motion.div>
+      )}
     </div>
   );
 };
