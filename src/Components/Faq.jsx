@@ -123,7 +123,7 @@ const Faq = () => {
           className="flex-1 w-full h-full"
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.6}}
           viewport={{ once: true, amount: 0.3 }}
         >
           <div className="w-full h-full rounded overflow-hidden shadow-lg border-2 border-[#F5AA21]">

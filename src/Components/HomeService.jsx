@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
@@ -8,6 +8,23 @@ import { motion } from "framer-motion";
 import ServiceSection from "./Service";
 
 const HomeService = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkIsMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    // Initial check
+    checkIsMobile();
+
+    // Add event listener
+    window.addEventListener("resize", checkIsMobile);
+
+    // Cleanup
+    return () => window.removeEventListener("resize", checkIsMobile);
+  }, []);
+
   const Carded = [
     {
       img: "https://prohauz.bold-themes.com/plumbing/wp-content/uploads/sites/8/2018/09/inner_01.jpg",
@@ -42,7 +59,7 @@ const HomeService = () => {
         {
           img: "https://cdn-icons-png.flaticon.com/128/2373/2373373.png",
           heading: "Drain Cleaning",
-          description: "If your tub or sink is draining slower than usual, your drain is either clogged or damaged"
+          description: "If your tub or sink is draining slower than usual,  your drain is either clogged or damaged"
         }
       ]
     },
@@ -64,17 +81,17 @@ const HomeService = () => {
     },
     {
       imageUrl: "https://prohauz.bold-themes.com/plumbing/wp-content/uploads/sites/8/2018/09/services_03.png",
-      title: "Need Professional Help With Your Project",
+      title: "Need Professional Help",
       services: [
         {
           img: "https://cdn-icons-png.flaticon.com/128/18065/18065715.png",
           heading: "Toilet Leaking",
-          description: "If you live in an apartment building, you're sure to see a sign put up by management to keep your faucet dripping"
+          description: "If you live in an apartment building, you're sure to keep your faucet dripping"
         },
         {
           img: "https://cdn-icons-png.flaticon.com/128/15108/15108260.png",
           heading: "Bathtub Installation",
-          description: "If your old bathtub has seen better days but you're hesitating to replace it because of the high costs"
+          description: "If your old bathtub has seen better days,replace it because of the high costs"
         }
       ]
     }
@@ -124,7 +141,7 @@ const HomeService = () => {
   );
 
   return (
-    <div className="bg-black py-12 px-4 relative">
+    <div className="bg-black py-6 md:py-12 px-4 relative">
       {/* Services Cards */}
       <section className="relative z-20 -mt-32 flex flex-wrap justify-center">
         {Carded.map((item, index) => (
@@ -150,7 +167,7 @@ const HomeService = () => {
           <Swiper
             modules={[Autoplay, Pagination]}
             autoplay={{ delay: 5000, disableOnInteraction: false }}
-            pagination={{ clickable: true }}
+            pagination={!isMobile ? { clickable: true } : false}
             loop={true}
             className="w-full"
           >
@@ -160,7 +177,7 @@ const HomeService = () => {
                   imageUrl={item.imageUrl}
                   title={item.title}
                   services={item.services}
-                  theme="black-golden" // use if ServiceSection supports theme
+                  theme="black-golden"
                 />
               </SwiperSlide>
             ))}

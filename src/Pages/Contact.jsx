@@ -7,7 +7,7 @@ const Contact = () => {
     <div className="bg-black text-white">
       {/* Hero Section */}
       <section
-        className="relative bg-cover bg-center h-[90vh] flex items-center justify-center"
+        className="relative bg-cover bg-center h-[50vh] md:h-[90vh] flex items-center justify-center"
         style={{
           backgroundImage:
             "url('https://prohauz.bold-themes.com/plumbing/wp-content/uploads/sites/8/2018/09/featured_image_blog.jpg')",
@@ -15,13 +15,13 @@ const Contact = () => {
       >
         <div className="absolute inset-0 bg-black/70" />
         <div className="relative z-10 text-center text-white px-4">
-          <div className="text-lg font-bold uppercase tracking-widest mb-2 text-[#FFD700]">
+          <div className="text-lg font-bold uppercase tracking-widest text-[#FFD700]">
             Home
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold text-[#FFD700] drop-shadow-lg">
+          <h1 className="text-5xl md:text-6xl font-bold text-[#FFD700] ">
             Contact
           </h1>
-          <div className="w-[100%] md:w-[30%] h-[90%] absolute top-[5%] left-1/2 -translate-x-1/2 border border-[#FFD700] opacity-40" />
+          <div className="w-[100%] md:w-[30%] h-[90%] absolute top-[5%] left-1/2 -translate-x-1/2 opacity-40" />
         </div>
       </section>
 
@@ -31,7 +31,7 @@ const Contact = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 text-[#FFD700]">
             Request Our Services
           </h2>
-          <div className="bg-[#111] p-8 rounded-2xl shadow-lg border border-[#FFD700]/30">
+          <div className="bg-[#111] p-0 md:p-8 rounded-2xl shadow-lg border border-[#FFD700]/30">
             <RequestServiceForm />
           </div>
         </div>
@@ -43,7 +43,7 @@ const Contact = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 text-[#FFD700]">
             Our Office
           </h2>
-          <div className="bg-black p-8 rounded-2xl shadow-lg border border-[#FFD700]/30">
+          <div className="bg-black p-0 md:p-8 rounded-2xl shadow-lg border border-[#FFD700]/30">
             <OurOffice />
           </div>
         </div>

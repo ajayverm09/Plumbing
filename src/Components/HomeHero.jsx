@@ -82,7 +82,7 @@ const HomeHero = () => {
           {/* CTA Button */}
           <a href="tel:1234567890">
             <motion.button
-              className="bg-[#F5AA21] cursor-pointer hover:bg-yellow-600 px-6 py-4 md:px-8 md:py-6 text-black font-semibold uppercase rounded-md text-sm"
+              className="bg-[#F5AA21] cursor-pointer hover:bg-yellow-600 px-6 mb-5 py-4 md:px-8 md:py-6 text-black font-semibold uppercase rounded-md text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 300 }}
